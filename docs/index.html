@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>try { if (localStorage.getItem("v2b-theme") === "light") document.documentElement.dataset.theme = "light"; } catch {}</script>
+    <title>Vision2Braille — Tactile ISL Studio</title>
+    <link rel="stylesheet" href="./static/workbench.css">
+  </head>
+  <body>
+    <header>
+      <div class="topbar">
+        <div class="brand">
+          <span aria-hidden="true" class="brand-icon">&#x2827;</span>
+          <div>
+            <h1>Vision2Braille</h1>
+            <p>Indian Sign Language to Braille</p>
+          </div>
+        </div>
+        <div class="header-tools">
+          <span class="connection">
+            <i id="hw-led" class="dot-led">
+            </i>
+            <span id="hw-status-text">Simulator</span>
+          </span>
+          <button id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="true"><span class="theme-light">Light</span><span class="theme-dark">Dark</span></button>
+
+          <button id="btn-stop" class="danger">Emergency stop</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="camera">
+        <div class="section-head camera-heading">
+          <h2>Gesture input</h2>
+          <button id="btn-open-ref" class="chart-launch">
+            <img src="./static/isl-chart.jpg" alt="">
+            <span>ISL hand chart</span>
+          </button>
+        </div>
+        <div class="frame">
+          <div class="viewport">
+            <canvas id="camera-canvas" width="640" height="480" aria-label="Live hand tracking feed"></canvas><video id="camera-video" playsinline muted hidden></video>
+          </div>
+          <svg class="meniscus" viewBox="0 0 160 12" aria-hidden="true">
+            <path d="M0 7 Q40 6 70 7 T160 7 V12 H0Z"/>
+          </svg>
+        </div>
+        <div class="camera-controls"><button id="btn-camera" class="primary" type="button">Start camera</button><span class="label">Camera processing stays on your device.</span></div><div class="telemetry">
+          <span id="hud-hands">Hands: 0</span>
+          <span id="hud-fps">Camera off</span>
+        </div>
+        <div class="hand-strip" tabindex="0" aria-label="ISL alphabet, scroll horizontally for more letters">
+          <figure><span role="img" aria-label="ISL sign for A" style="background-position-x:0%"></span><figcaption>A</figcaption></figure>
+<figure><span role="img" aria-label="ISL sign for B" style="background-position-x:4%"></span><figcaption>B</figcaption></figure>
+<figure><span role="img" aria-label="ISL sign for C" style="background-position-x:8%"></span><figcaption>C</figcaption></figure>
+<figure><span role="img" aria-label="ISL sign for D" style="background-position-x:12%"></span><figcaption>D</figcaption></figure>
+<figure><span role="img" aria-label="ISL sign for E" style="background-position-x:16%"></span><figcaption>E</figcaption></figure>
+<figure><span role="img" aria-label="ISL sign for F" style="background-position-x:20%"></span><figcaption>F</figcaption></figure>
+<figure><span role="img" aria-label="ISL sign for G" style="background-position-x:24%"></span><figcaption>G</figcaption></figure>
+<figure><span role="img" aria-label="ISL sign for H" style="background-position-x:28%"></span><figcaption>H</figcaption></figure>
+<figure><span role="img" aria-label="ISL sign for I" style="background-position-x:32%"></span><figcaption>I</figcaption></figure>
+<figure><span role="img" aria-label="ISL sign for J" style="background-position-x:36%"></span><figcaption>J</figcaption></figure>
+<figure><span role="img" aria-label="ISL sign for K" style="background-position-x:40%"></span><figcaption>K</figcaption></figure>
+<figure><span role="img" aria-label="ISL sign for L" style="background-position-x:44%"></span><figcaption>L</figcaption></figure>
+<figure><span role="img" aria-label="ISL sign for M" style="background-position-x:48%"></span><figcaption>M</figcaption></figure>
+<figure><span role="img" aria-label="ISL sign for N" style="background-position-x:52%"></span><figcaption>N</figcaption></figure>
+<figure><span role="img" aria-label="ISL sign for O" style="background-position-x:56%"></span><figcaption>O</figcaption></figure>
+<figure><span role="img" aria-label="ISL sign for P" style="background-position-x:60%"></span><figcaption>P</figcaption></figure>
+<figure><span role="img" aria-label="ISL sign for Q" style="background-position-x:64%"></span><figcaption>Q</figcaption></figure>
+<figure><span role="img" aria-label="ISL sign for R" style="background-position-x:68%"></span><figcaption>R</figcaption></figure>
+<figure><span role="img" aria-label="ISL sign for S" style="background-position-x:72%"></span><figcaption>S</figcaption></figure>
+<figure><span role="img" aria-label="ISL sign for T" style="background-position-x:76%"></span><figcaption>T</figcaption></figure>
+<figure><span role="img" aria-label="ISL sign for U" style="background-position-x:80%"></span><figcaption>U</figcaption></figure>
+<figure><span role="img" aria-label="ISL sign for V" style="background-position-x:84%"></span><figcaption>V</figcaption></figure>
+<figure><span role="img" aria-label="ISL sign for W" style="background-position-x:88%"></span><figcaption>W</figcaption></figure>
+<figure><span role="img" aria-label="ISL sign for X" style="background-position-x:92%"></span><figcaption>X</figcaption></figure>
+<figure><span role="img" aria-label="ISL sign for Y" style="background-position-x:96%"></span><figcaption>Y</figcaption></figure>
+<figure><span role="img" aria-label="ISL sign for Z" style="background-position-x:100%"></span><figcaption>Z</figcaption></figure>
+        </div>
+      </section>
+      <section class="output">
+        <div class="section-head">
+          <h2>Braille cell</h2>
+          <span id="cell-mode-badge" class="mode-badge">Preview</span>
+        </div>
+        <div class="instrument">
+          <div class="letter-readout">
+            <span class="label">Recognized sign</span>
+            <strong id="candidate-char">…</strong>
+            <div>
+              <span id="candidate-braille">
+              </span>
+              <span id="candidate-dots">No steady sign</span>
+            </div>
+          </div>
+          <div class="plate-stage" aria-hidden="true">
+            <div class="solenoid-plate">
+              <div id="socket-1" class="pin-socket"><i class="pin-plunger"></i></div>
+<div id="socket-4" class="pin-socket"><i class="pin-plunger"></i></div>
+<div id="socket-2" class="pin-socket"><i class="pin-plunger"></i></div>
+<div id="socket-5" class="pin-socket"><i class="pin-plunger"></i></div>
+<div id="socket-3" class="pin-socket"><i class="pin-plunger"></i></div>
+<div id="socket-6" class="pin-socket"><i class="pin-plunger"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="cell-line">Cell output <b id="cell-letter">–</b>
+        <span id="cell-glyph">
+        </span> &middot; Raised pins <b id="cell-dots-text">None</b>
+      </div>
+      <div class="meter-group">
+        <div class="meter-labels">
+          <span>Confidence</span>
+          <span id="conf-pct">0%</span>
+        </div>
+        <div class="bar-track">
+          <div id="conf-bar" class="bar-fill">
+          </div>
+        </div>
+        <div class="meter-labels" style="margin-top:4px;">
+          <span>Auto-Add Hold</span>
+          <span id="auto-pct">0%</span>
+        </div>
+        <div class="bar-track">
+          <div id="auto-bar" class="bar-fill" style="background:var(--amber);">
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <span id="letter-options" role="group" aria-label="Choose an uncertain letter"></span>
+        <button class="primary" id="btn-add">+ Add letter</button>
+        <button id="btn-auto">Auto-add: OFF</button>
+        <button id="btn-live" aria-pressed="true">Live cell: ON</button>
+      </div>
+    </section>
+    <section class="composer">
+      <div class="section-head">
+        <h2>Word strip</h2>
+        <span class="label">1.5 s hold / 0.3 s gap</span>
+      </div>
+      <div id="word-tiles" class="word-tiles">
+      </div>
+      <span class="label">Click a suggestion or press 1–3 to complete a word.</span>
+      <div id="completions" class="btn-row" role="group" aria-label="Word suggestions"></div>
+      <span id="completion-status" role="status"></span>
+      <div id="render-banner" class="render-banner">
+        <span id="render-banner-text">
+        </span>
+        <b id="render-banner-step">
+        </b>
+      </div>
+      <div class="btn-row">
+        <button id="btn-space">+ Space</button>
+        <button id="btn-backspace">&larr; Backspace</button>
+        <button id="undo-choice">Undo choice (U)</button>
+        <button id="btn-clear">Clear</button>
+        <button class="primary send" id="btn-send">Send to cell &rarr;</button>
+      </div>
+    </section>
+    <div class="btn-row">
+      <label><input id="paced" type="checkbox"> Reader-paced playback</label>
+      <button id="reader-next">Next (N)</button>
+      <button id="reader-repeat">Repeat (R)</button>
+      <span id="reader-status" role="status"></span>
+    </div>
+    <details>
+      <summary>Personal words and phrases</summary>
+      <div class="drawer">
+        <div class="btn-row">
+          <button id="save-word">Save current word</button>
+          <select id="word-list" aria-label="Saved words"></select>
+          <button id="remove-word">Remove word</button>
+        </div>
+        <div class="btn-row">
+          <button id="save-phrase">Save composed phrase</button>
+          <button id="save-last">Save last sent phrase</button>
+          <select id="phrase-list" aria-label="Saved phrases"></select>
+          <button id="load">Load phrase</button>
+          <button id="remove-phrase">Remove phrase</button>
+        </div>
+      </div>
+    </details>
+    <details>
+      <summary>Hardware &amp; diagnostics</summary>
+      <div class="drawer">
+        <div class="btn-row">
+          <input id="port-input" type="hidden" value="">
+          <button id="btn-connect" type="button">Connect ESP32 (USB)</button>
+          <button id="btn-test" type="button">Pulse Test (1..6)</button>
+          <button id="btn-ping" type="button">Ping</button>
+        </div>
+        <div class="btn-row">
+          <input aria-label="Custom word" id="custom-word-input" type="text" placeholder="Quick test (e.g. HELLO 120)" style="flex:1;">
+          <button id="btn-send-custom" type="button">Send Custom</button>
+        </div>
+        <div class="section-head">
+          <h3>Serial log</h3>
+          <button id="btn-clear-logs">Clear log</button>
+        </div>
+        <div id="terminal" class="terminal">
+        </div>
+      </div>
+    </details>
+    <details>
+      <summary>Speech &amp; sound</summary>
+      <div class="drawer btn-row">
+        <button id="btn-sound" type="button" title="Mechanical click sounds on solenoid pulse">Sound FX: OFF</button>
+        <button id="btn-tts" type="button" class="active-toggle" title="Spoken letters and words">Voice TTS: ON</button>
+        <button id="btn-test-voice" type="button">Test Letter Audio</button>
+        <select id="voice-select" aria-label="Whole-word voice" title="Whole-word voice">
+          <option value="">Default voice</option>
+        </select>
+      </div>
+    </details>
+  </main>
+  <footer>
+    <span>
+      <kbd>Space</kbd> Add Letter</span>
+      <span>
+        <kbd>Enter</kbd> Add Space</span>
+        <span>
+          <kbd>Backspace</kbd> Undo</span>
+          <span>
+            <kbd>A</kbd> Auto-Add</span>
+            <span>
+              <kbd>V</kbd> Voice TTS</span>
+              <span>
+                <kbd>S</kbd> Send Word</span>
+                <span>
+                  <kbd>T</kbd> Pulse Test</span>
+                  <span>
+                    <kbd>X</kbd> Stop</span>
+                  </footer>
+                  <!-- Alphabet & Model Status Modal -->
+                  <dialog id="ref-modal" aria-label="Alphabet reference">
+                    <div class="modal">
+                      <div class="card-header">
+                        <div>
+                          <h2>Hand gesture guide</h2>
+                          <a href="./static/isl-chart.pdf" target="_blank" rel="noopener">Open full-size PDF</a>
+                        </div>
+                        <button id="btn-close-ref" type="button">Close</button>
+                      </div>
+                      <img class="gesture-chart" loading="lazy" src="./static/isl-chart.jpg" alt="Indian Sign Language hand gesture reference chart">
+                      <h3>Grade 1 Braille and model coverage</h3>
+                      <div id="alpha-grid" class="alpha-grid">
+                      </div>
+                    </div>
+                  </dialog>
+  <script src="./engine.js"></script>
+  <script>
+    const BRAILLE = {
+      A:[1], B:[1,2], C:[1,4], D:[1,4,5], E:[1,5],
+      F:[1,2,4], G:[1,2,4,5], H:[1,2,5], I:[2,4], J:[2,4,5],
+      K:[1,3], L:[1,2,3], M:[1,3,4], N:[1,3,4,5], O:[1,3,5],
+      P:[1,2,3,4], Q:[1,2,3,4,5], R:[1,2,3,5], S:[2,3,4], T:[2,3,4,5],
+      U:[1,3,6], V:[1,2,3,6], W:[2,4,5,6], X:[1,3,4,6], Y:[1,3,4,5,6], Z:[1,3,5,6],
+      " ": []
+    };
+    for (const [index, digit] of [..."1234567890"].entries()) {
+      BRAILLE[digit] = BRAILLE["ABCDEFGHIJ"[index]];
+    }
+
+    const el = id => document.getElementById(id);
+    const themeToggle = el("theme-toggle");
+    themeToggle.setAttribute("aria-pressed", String(document.documentElement.dataset.theme === "dark"));
+    themeToggle.onclick = () => {
+      const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = theme;
+      themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
+      try { localStorage.setItem("v2b-theme", theme); } catch {}
+    };
+
+    let soundEnabled = false;
+    let ttsEnabled = true;
+    let audioCtx = null;
+    let prevCellKey = "";
+    let speechCursor = null;
+    let previousComposition = "";
+    let previousWordView = "";
+    let previousLogView = "";
+
+    const speech = window.speechSynthesis;
+    const letterAudio = new Audio();
+    letterAudio.preload = "none";
+    const voiceSelect = el("voice-select");
+    const letterNames = [
+      "ay", "bee", "see", "dee", "ee", "eff", "gee", "aitch", "eye",
+      "jay", "kay", "ell", "em", "en", "oh", "pee", "cue", "ar",
+      "ess", "tee", "you", "vee", "double you", "ex", "why", "zed"
+    ];
+    const digitNames = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+    const speechQueue = [];
+    let activeSpeech = null;
+    let speechTimer = null;
+    let voices = [];
+    function refreshVoices() {
+      const selected = voiceSelect.value;
+      voices = speech.getVoices();
+      voiceSelect.replaceChildren(new Option("Default voice", ""), ...voices.map(
+        voice => new Option(`${voice.name} (${voice.lang})`, voice.voiceURI)
+      ));
+      if (voices.some(voice => voice.voiceURI === selected)) voiceSelect.value = selected;
+    }
+    if (speech) {
+      refreshVoices();
+      speech.addEventListener("voiceschanged", refreshVoices);
+      voiceSelect.onchange = () => speakText("Voice ready");
+    } else {
+      voiceSelect.disabled = true;
+    }
+
+    function dotsToUnicode(dots) {
+      let mask = 0;
+      for (const d of (dots || [])) {
+        if (d >= 1 && d <= 6) mask |= (1 << (d - 1));
+      }
+      return String.fromCharCode(0x2800 + mask);
+    }
+
+    function stopSpeech() {
+      speechQueue.length = 0;
+      clearTimeout(speechTimer);
+      speechTimer = null;
+      activeSpeech = null;
+      letterAudio.onended = null;
+      letterAudio.onerror = null;
+      letterAudio.pause();
+      speech?.cancel();
+    }
+
+    function speakText(text, kind = "feedback") {
+      if (!ttsEnabled || !text) return;
+      if (kind === "candidate") {
+        const previous = speechQueue.findIndex(item => item.kind === "candidate");
+        if (previous !== -1) speechQueue.splice(previous, 1);
+      }
+      speechQueue.push({ text, kind });
+      playNextUtterance();
+    }
+
+    function playNextUtterance() {
+      if (activeSpeech || speechTimer !== null || !speechQueue.length) return;
+      const current = speechQueue.shift();
+      const { text, kind } = current;
+      const isCharacter = (kind === "candidate" || kind === "cell") && text.length === 1;
+      activeSpeech = current;
+
+      const finish = () => {
+        if (activeSpeech !== current) return;
+        activeSpeech = null;
+        speechTimer = setTimeout(() => {
+          speechTimer = null;
+          playNextUtterance();
+        }, isCharacter ? 80 : 0);
+      };
+
+      if (isCharacter && /^[A-Z0-9]$/.test(text)) {
+        const fallback = () => {
+          if (activeSpeech !== current || letterAudio.onerror !== fallback) return;
+          letterAudio.onerror = null;
+          letterAudio.onended = null;
+          const spoken = text >= "A"
+            ? `Letter ${letterNames[text.charCodeAt(0) - 65]}.`
+            : `Number ${digitNames[Number(text)]}.`;
+          speakWithBrowser(spoken, 0.78, finish);
+        };
+        letterAudio.onended = finish;
+        letterAudio.onerror = fallback;
+        letterAudio.src = `./static/speech/${text}.wav`;
+        letterAudio.play().catch(fallback);
+      } else {
+        speakWithBrowser(text, 0.95, finish);
+      }
+    }
+
+    function speakWithBrowser(text, rate, finish) {
+      if (!speech) {
+        finish();
+        return;
+      }
+      try {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.voice = voices.find(voice => voice.voiceURI === voiceSelect.value) || null;
+        utterance.lang = utterance.voice?.lang || "en";
+        utterance.rate = rate;
+        utterance.onend = finish;
+        utterance.onerror = finish;
+        speech.speak(utterance);
+      } catch (_) {
+        finish();
+      }
+    }
+
+    function playClick(freq = 540) {
+      if (!soundEnabled || (ttsEnabled && (activeSpeech || speechQueue.length))) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.06);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.065);
+      } catch (_) {}
+    }
+
+    async function post(url, data = {}) {
+      try {
+        return await browserEngine.post(url, data);
+      } catch (err) {
+        console.error(url, err);
+      }
+    }
+
+    let composerState = {};
+    async function compose(action, value = "") {
+      const result = await post("/api/composer/" + action, {text: composerState.word, value});
+      el("completion-status").textContent = result?.ok ? "Done" : "Composition changed. Try again.";
+    }
+    async function send(text) {
+      const result = await post("/api/word/send", {text, paced: el("paced").checked});
+      el("completion-status").textContent = result?.message || "Could not send.";
+    }
+    function updateList(id, values) {
+      const select = el(id);
+      const signature = JSON.stringify(values);
+      if (select.dataset.signature === signature) return;
+      select.dataset.signature = signature;
+      const previous = select.value;
+      select.replaceChildren(...values.map(value => new Option(value, value)));
+      if (values.includes(previous)) select.value = previous;
+    }
+    function renderComposer(s) {
+      composerState = s;
+      updateList("word-list", s.saved_words);
+      updateList("phrase-list", s.phrases);
+      el("undo-choice").disabled = !s.can_undo;
+      el("load").disabled = el("remove-phrase").disabled = !s.phrases.length;
+      el("remove-word").disabled = !s.saved_words.length;
+      el("save-word").disabled = !/^[A-Z]+$/.test(s.word.trimEnd().split(" ").pop());
+      el("save-phrase").disabled = !s.word.trim();
+      el("save-last").disabled = !s.last_sent;
+      el("paced").disabled = !s.reader_supported;
+      if (!s.reader_supported) el("paced").checked = false;
+      el("reader-next").disabled = el("reader-repeat").disabled = !s.reader_wait;
+      el("reader-status").textContent = !s.reader_supported ? "Update ESP32 firmware for reader mode." :
+        s.reader_wait ? "Ready for Next or Repeat." : "";
+      const options = el("letter-options");
+      const signature = JSON.stringify(s.alternatives);
+      if (options.dataset.signature !== signature) {
+        options.dataset.signature = signature;
+        options.replaceChildren();
+        if (s.alternatives.length) options.append("Choose letter ");
+        for (const letter of s.alternatives) {
+          const button = document.createElement("button");
+          button.textContent = letter;
+          button.onclick = () => compose("letter", letter);
+          options.append(button);
+        }
+      }
+    }
+    el("undo-choice").onclick = () => compose("undo");
+    el("save-word").onclick = () => compose("save-word", composerState.word.trimEnd().split(" ").pop());
+    el("save-phrase").onclick = () => compose("save-phrase", composerState.word);
+    el("save-last").onclick = () => compose("save-phrase", composerState.last_sent);
+    el("load").onclick = () => compose("load", el("phrase-list").value);
+    for (const kind of ["word", "phrase"]) {
+      el("remove-" + kind).onclick = () => compose("remove-" + kind, el(kind + "-list").value);
+    }
+    for (const action of ["next", "repeat"]) {
+      el("reader-" + action).onclick = () => post("/api/reader/" + action);
+    }
+    // UI Actions
+    el("btn-add").onclick = () => post("/api/word/add");
+    el("btn-space").onclick = () => post("/api/word/space");
+    el("btn-backspace").onclick = () => post("/api/word/backspace");
+    el("btn-clear").onclick = () => {
+      post("/api/word/clear");
+      speakText("cleared");
+    };
+    el("btn-auto").onclick = () => post("/api/auto_add");
+    el("btn-live").onclick = () => post("/api/live");
+    el("btn-send").onclick = () => send();
+    el("btn-send-custom").onclick = () => {
+      const txt = el("custom-word-input").value.trim();
+      if (txt) {
+        send(txt);
+        el("custom-word-input").value = "";
+      }
+    };
+    el("btn-connect").onclick = () => post("/api/hardware/connect", { port: el("port-input").value.trim() });
+    el("btn-test").onclick = () => post("/api/hardware/test");
+    el("btn-ping").onclick = () => post("/api/hardware/ping");
+    el("btn-stop").onclick = () => {
+      stopSpeech();
+      post("/api/hardware/stop");
+    };
+    el("btn-clear-logs").onclick = () => post("/api/logs/clear");
+
+    el("btn-sound").onclick = () => {
+      soundEnabled = !soundEnabled;
+      el("btn-sound").innerText = soundEnabled ? "Sound FX: ON" : "Sound FX: OFF";
+      el("btn-sound").className = soundEnabled ? "active-toggle" : "";
+      if (soundEnabled) playClick(660);
+    };
+
+    el("btn-tts").onclick = () => {
+      ttsEnabled = !ttsEnabled;
+      el("btn-tts").innerText = ttsEnabled ? "Voice TTS: ON" : "Voice TTS: OFF";
+      el("btn-tts").className = ttsEnabled ? "active-toggle" : "";
+      if (ttsEnabled) {
+        speakText("voice on");
+      } else {
+        stopSpeech();
+      }
+    };
+    el("btn-test-voice").onclick = () => {
+      if (!ttsEnabled) el("btn-tts").click();
+      stopSpeech();
+      speakText("B", "cell");
+    };
+
+    el("btn-open-ref").onclick = () => el("ref-modal").showModal();
+    el("btn-close-ref").onclick = () => el("ref-modal").close();
+    el("ref-modal").onclick = e => {
+      if (e.target === el("ref-modal")) el("ref-modal").close();
+    };
+
+    let suggestionText = null;
+    const completionRow = el("completions");
+    function renderSuggestions(text, choices) {
+      const signature = JSON.stringify([text, choices]);
+      if (signature === suggestionText) return;
+      suggestionText = signature;
+      completionRow.replaceChildren();
+      choices.forEach((choice, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = (index + 1) + " · " + choice;
+        button.setAttribute("aria-label", "Complete as " + choice + ", shortcut " + (index + 1));
+        button.onclick = async () => {
+          const result = await post("/api/word/complete", {text, choice});
+          el("completion-status").textContent = result?.ok ? "Completed " + choice :
+            "Could not apply suggestion. Check the current letters and try again.";
+        };
+        completionRow.append(button);
+      });
+    }
+
+    // Keyboard shortcuts
+    window.addEventListener("keydown", e => {
+      if (!e.ctrlKey && !e.metaKey && !e.altKey && !el("ref-modal").open &&
+          !e.target.closest("input:not([type=checkbox]), select, textarea, [contenteditable=true]")) {
+        const target = {n:"reader-next", r:"reader-repeat", u:"undo-choice"}[e.key.toLowerCase()];
+        if (target) {
+          if (!e.repeat) el(target).click();
+          return;
+        }
+      }
+      if (!e.ctrlKey && !e.metaKey && !e.altKey && /^[1-3]$/.test(e.key) &&
+          !el("ref-modal").open && !e.target.closest("input:not([type=checkbox]), select, textarea, [contenteditable=true]")) {
+        if (!e.repeat) completionRow.children[Number(e.key) - 1]?.click();
+        return;
+      }
+      if (e.target.closest("input, button, select, summary") || el("ref-modal").open) {
+        if (e.code === "Enter" && e.target.id === "custom-word-input") {
+          el("btn-send-custom").click();
+        }
+        return;
+      }
+      if (e.code === "Space") { e.preventDefault(); post("/api/word/add"); }
+      else if (e.code === "Enter") { e.preventDefault(); post("/api/word/space"); }
+      else if (e.code === "Backspace") { e.preventDefault(); post("/api/word/backspace"); }
+      else if (e.key === "a" || e.key === "A") post("/api/auto_add");
+      else if (e.key === "v" || e.key === "V") el("btn-tts").click();
+      else if (e.key === "s" || e.key === "S") send();
+      else if (e.key === "t" || e.key === "T") post("/api/hardware/test");
+      else if (e.key === "x" || e.key === "X") post("/api/hardware/stop");
+      else if (e.key === "Escape") el("ref-modal").close();
+    });
+
+    function renderWordTiles(word, renderingWord, renderingIdx) {
+      const view = JSON.stringify([word, renderingWord, renderingIdx]);
+      if (view === previousWordView) return;
+      previousWordView = view;
+      const container = el("word-tiles");
+      const banner = el("render-banner");
+      const displayStr = renderingWord || word;
+
+      if (renderingWord) {
+        banner.classList.add("visible");
+        el("render-banner-text").textContent = `Actuating "${renderingWord}"`;
+        el("render-banner-step").textContent =
+          renderingIdx >= 0 ? `Character ${renderingIdx + 1} / ${renderingWord.length}` : "Starting...";
+      } else {
+        banner.classList.remove("visible");
+      }
+
+      const appendedFrom = !renderingWord && word.startsWith(previousComposition) ? previousComposition.length : Infinity;
+      previousComposition = word;
+      if (!displayStr) {
+        const hint = document.createElement("span");
+        hint.className = "empty-hint";
+        hint.textContent = "Sign letters and press Space (or enable Auto-Add) to build a word...";
+        container.replaceChildren(hint);
+        return;
+      }
+
+      const nodes = [];
+      for (let i = 0; i < displayStr.length; i++) {
+        const ch = displayStr[i];
+        const tile = document.createElement("div");
+        tile.className = "char-tile";
+        if (i >= appendedFrom) tile.classList.add("imprint");
+        if (renderingWord) {
+          if (i === renderingIdx) tile.classList.add("rendering-now");
+          else if (i < renderingIdx) tile.classList.add("rendered-done");
+        }
+
+        const ltr = document.createElement("span");
+        ltr.className = "ltr";
+        ltr.textContent = ch === " " ? "\u2423" : ch;
+
+        const brl = document.createElement("span");
+        brl.className = "brl";
+        const isDigit = ch >= "0" && ch <= "9";
+        const previousWasDigit = i > 0 && displayStr[i - 1] >= "0" && displayStr[i - 1] <= "9";
+        const prefix = isDigit && !previousWasDigit ? "\u283c"
+          : previousWasDigit && ch >= "A" && ch <= "J" ? "\u2830" : "";
+        brl.textContent = prefix + dotsToUnicode(BRAILLE[ch]);
+
+        tile.append(ltr, brl);
+        nodes.push(tile);
+      }
+      container.replaceChildren(...nodes);
+    }
+
+    let renderedClassesKey = null;
+    function renderAlphabetModal(classes) {
+      const key = (classes || []).join(",");
+      if (key === renderedClassesKey) return;
+      renderedClassesKey = key;
+
+      const trained = new Set(classes || []);
+      const cards = [];
+      for (const ch of "ABCDEFGHIJKLMNOPQRSTUVWXYZ") {
+        const dots = BRAILLE[ch];
+        const isTrained = trained.has(ch);
+        const card = document.createElement("div");
+        card.className = isTrained ? "alpha-card" : "alpha-card missing";
+
+        const top = document.createElement("div");
+        top.className = "top";
+        top.textContent = `${ch} ${dotsToUnicode(dots)}`;
+
+        const dotsEl = document.createElement("div");
+        dotsEl.className = "dots";
+        dotsEl.textContent = `Dots: ${dots.join(",")}`;
+
+        const badge = document.createElement("span");
+        badge.className = "status";
+        badge.textContent = isTrained ? "Trained" : "Needs Data";
+
+        card.append(top, dotsEl, badge);
+        cards.push(card);
+      }
+      el("alpha-grid").replaceChildren(...cards);
+    }
+
+    function renderLogs(logs) {
+      const view = JSON.stringify(logs);
+      if (view === previousLogView) return;
+      previousLogView = view;
+      const term = el("terminal");
+      const atBottom = term.scrollHeight - term.scrollTop - term.clientHeight < 28;
+      const nodes = (logs || []).map(entry => {
+        const row = document.createElement("div");
+        row.className = "log-line";
+
+        const t = document.createElement("span");
+        t.className = "log-time";
+        t.textContent = entry.time || "";
+
+        const tag = document.createElement("span");
+        tag.className = `log-tag tag-${entry.tag || "SYS"}`;
+        tag.textContent = `[${entry.tag || "SYS"}]`;
+
+        const msg = document.createElement("span");
+        msg.className = "log-msg";
+        msg.textContent = entry.msg || "";
+
+        row.append(t, tag, msg);
+        return row;
+      });
+      term.replaceChildren(...nodes);
+      if (atBottom) term.scrollTop = term.scrollHeight;
+    }
+
+    async function pollState() {
+      try {
+        const query = speechCursor === null ? "" : `?after_speech=${speechCursor}`;
+        const s = browserEngine.state(speechCursor);
+
+        // Telemetry
+
+
+        el("hud-fps").textContent = s.fps ? `${Math.round(s.fps)} FPS` : s.camera_status;
+
+        el("hud-hands").textContent = `Hands: ${s.hand_count}/2`;
+
+        // Hardware pill
+        const led = el("hw-led");
+        if (s.hw_connected) {
+          led.className = "dot-led online";
+          el("hw-status-text").textContent = `ESP32 Connected (${s.hw_port})`;
+        } else {
+          led.className = "dot-led sim";
+          el("hw-status-text").textContent = s.hw_status;
+        }
+
+        // Candidate + confidence
+        const cand = s.candidate;
+        el("candidate-char").textContent = cand || "...";
+        el("candidate-char").classList.toggle("steady", Boolean(cand));
+        const candDots = cand ? (BRAILLE[cand] || []) : [];
+        el("candidate-braille").textContent = dotsToUnicode(candDots);
+        el("candidate-dots").textContent = cand ? `Dots ${candDots.join(", ")}` : "No steady sign";
+
+        el("conf-pct").textContent = `${s.confidence}%`;
+        const confBar = el("conf-bar");
+        confBar.style.width = `${s.confidence}%`;
+        confBar.style.backgroundColor = s.confidence >= 80 ? "var(--emerald)" : (s.confidence >= 60 ? "var(--amber)" : "var(--red)");
+
+        // Auto-add
+        const autoBtn = el("btn-auto");
+        autoBtn.textContent = s.auto_add ? "Auto-Add: ON" : "Auto-Add: OFF";
+        autoBtn.className = s.auto_add ? "active-toggle" : "";
+        el("auto-pct").textContent = `${s.auto_progress}%`;
+        el("auto-bar").style.width = `${s.auto_progress}%`;
+        const liveBtn = el("btn-live");
+        liveBtn.textContent = s.live_enabled ? "Live Cell: ON" : "Live Cell: OFF";
+        liveBtn.className = s.live_enabled ? "active-toggle" : "";
+        liveBtn.setAttribute("aria-pressed", String(s.live_enabled));
+        liveBtn.title = s.hw_connected && !s.live_supported
+          ? "Update ESP32 firmware to enable live Braille"
+          : "Follow the steady letter on the Braille cell";
+
+        // Word & Sequence
+        renderWordTiles(s.word, s.rendering_word, s.rendering_idx);
+        renderComposer(s);
+        renderSuggestions(s.word, s.suggestions);
+
+        for (const event of s.speech) {
+          if (event.kind === "stop") {
+            stopSpeech();
+          } else if (event.kind === "start") {
+            for (let i = speechQueue.length - 1; i >= 0; i--) {
+              if (speechQueue[i].kind === "candidate") speechQueue.splice(i, 1);
+            }
+          } else if (event.kind === "cell" || event.kind === "word") {
+            speakText(event.text, event.kind);
+          } else if (event.kind === "candidate" && !s.rendering_word && event.text === s.candidate) {
+            speakText(event.text, "candidate");
+          }
+        }
+        speechCursor = s.speech_id;
+
+        // Solenoid Braille Cell
+        const activeDots = s.active_dots || [];
+        const activeSet = new Set(activeDots);
+        const cellKey = `${s.active_letter}:${activeDots.join(",")}`;
+        if (cellKey !== prevCellKey) {
+          if (activeDots.length > 0 && (s.cell_mode === "HARDWARE" || s.cell_mode === "SIMULATOR")) {
+            playClick(520);
+          }
+          prevCellKey = cellKey;
+        }
+
+        for (let i = 1; i <= 6; i++) {
+          el(`socket-${i}`).className = activeSet.has(i) ? "pin-socket raised" : "pin-socket";
+        }
+        el("cell-letter").textContent = s.active_letter === " " ? "\u2423" : (s.active_letter || "-");
+        el("cell-glyph").textContent = dotsToUnicode(activeDots);
+        el("cell-dots-text").textContent = activeDots.length ? activeDots.join(", ") : "None";
+
+        const badge = el("cell-mode-badge");
+        badge.textContent = s.cell_mode;
+        badge.className = s.cell_mode === "HARDWARE"
+          ? "mode-badge hw"
+          : (s.cell_mode === "SIMULATOR" ? "mode-badge sim" : "mode-badge");
+
+        renderLogs(s.logs);
+        renderAlphabetModal(s.classes);
+      } catch (_) {
+        // Retry with the same cursor so a short network interruption can't drop a letter.
+      } finally {
+        setTimeout(pollState, 100);
+      }
+    }
+
+    const frame = document.querySelector(".frame");
+    frame.addEventListener("pointermove", event => {
+      if (event.pointerType !== "mouse") return;
+      frame.style.setProperty("--lens-x", (event.clientX - frame.getBoundingClientRect().left) + "px");
+    });
+    const browserEngine = new BrowserEngine(BRAILLE);
+    browserEngine.initialize();
+    pollState();
+  </script>
+</body>
+</html>
